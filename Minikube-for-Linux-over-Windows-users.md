@@ -9,7 +9,7 @@ Assumptions:
 ### Download minikube/kubectl for Windows
 - https://storage.googleapis.com/minikube/releases/v0.12.2/minikube-windows-amd64.exe
 - http://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/windows/amd64/kubectl.exe
-- rename to minikube.exe for convenience
+- Rename to `minikube.exe` for convenience
  
 ### Start the minikube VM
 - `minikube.exe start`
@@ -24,9 +24,10 @@ Assumptions:
 
 ### Configure the minikube VM with a static IP
 - `minikube.exe ssh "echo 'pkill udhcpc && ifconfig eth1 <minikube IP> netmask 255.255.255.0 broadcast <minikube broadcast IP> up' | sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null"`
-- replace <minikube broadcast IP> with the broadcast address of the <minikube IP>/24 network.
-- For example, if <minikube IP> is "192.168.99.100", then <minikube broadcast IP> is "192.168.99.255".
-- Whenever a minikube VM restart is needed (e.g., after a Windows restart), make sure to start the VM using "minikube.exe start", and not via Virtualbox.
+- Replace `<minikube IP>` with the minikube cluster IP.
+- Replace `<minikube broadcast IP>` with the broadcast address of the `<minikube IP>/24` network.
+- For example, if `<minikube IP>` is `192.168.99.100`, then `<minikube broadcast IP>` is `192.168.99.255`.
+- Whenever a minikube VM restart is needed (e.g., after a Windows restart), make sure to start the VM using `minikube.exe start`, and not via Virtualbox.
 
 ### Get the minikube access token:
 - `kubectl.exe get secrets`
