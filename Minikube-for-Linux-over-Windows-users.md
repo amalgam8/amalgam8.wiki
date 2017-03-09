@@ -1,6 +1,6 @@
 # Minikube for Linux-over-Windows users
 
-Instructions for setting up a minikube VM on Windows.
+Instructions for setting up a minikube VM on Windows, running side-by-side an dev VM (i.e., Ubuntu).
 Assumptions:
  - An existing Linux VM
  - Docker and kubectl installed
@@ -12,26 +12,24 @@ Assumptions:
 - Rename to `minikube.exe` for convenience
  
 ### Start the minikube VM
-- `minikube.exe start`
+- `minikube start`
  
 ### Ensure VMs are on the same network
-- Minikube seems to always create a new host-only adapter in Virtualbox, instead of reusing an existing one.
+- Minikube sometimes creates a new host-only adapter in Virtualbox, instead of reusing an existing one.
 - After creating the minikube VM, make sure your linux VM is configured to use the same Host-only network adapter.
 - Note: do not change the minikube VM adapter, but rather change the linux VM one.
 
-### Get the minikube cluster IP
-- `minikube.exe ip`
+### Get the minikube IP
+- `minikube ip`
 
 ### Configure the minikube VM with a static IP
-- `minikube.exe ssh "echo 'pkill udhcpc && ifconfig eth1 <minikube IP> netmask 255.255.255.0 broadcast <minikube broadcast IP> up' | sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null"`
-- Replace `<minikube IP>` with the minikube cluster IP.
-- Replace `<minikube broadcast IP>` with the broadcast address of the `<minikube IP>/24` network.
-- For example, if `<minikube IP>` is `192.168.99.100`, then `<minikube broadcast IP>` is `192.168.99.255`.
-- Whenever a minikube VM restart is needed (e.g., after a Windows restart), make sure to start the VM using `minikube.exe start`, and not via Virtualbox.
+- `minikube ssh "echo 'pkill udhcpc && ifconfig eth1 192.168.99.100 netmask 255.255.255.0 broadcast 192.168.99.255 up' | sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null"`
+- Replace `192.168.99.100` with minikube's IP address.
+- Replace the netmask and broadcast address accordingly (only needed if not using minikube's default CIDR, `192.168.99.1/24`.
+- Whenever a minikube VM restart is needed (e.g., after a Windows restart), make sure to start the VM using `minikube start`, and not via Virtualbox.
 
 ### Get the minikube access token:
-- `kubectl.exe get secrets`
-- `kubectl.exe describe secret <default token name>`
+- `kubectl describe secrets`
   
 ### Configure kubectl *within your linux VM*
 - `kubectl config set-cluster minikube --server=https://<minikube IP>:8443 --insecure-skip-tls-verify=true`
