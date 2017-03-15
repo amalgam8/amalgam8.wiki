@@ -7,8 +7,8 @@ Assumptions:
  - Running on top Virtualbox (that can probably be relaxed)
 
 ### Download minikube/kubectl for Windows
-- https://storage.googleapis.com/minikube/releases/v0.12.2/minikube-windows-amd64.exe
-- http://storage.googleapis.com/kubernetes-release/release/v1.4.3/bin/windows/amd64/kubectl.exe
+- https://storage.googleapis.com/minikube/releases/v0.17.1/minikube-windows-amd64.exe
+- http://storage.googleapis.com/kubernetes-release/release/v1.5.3/bin/windows/amd64/kubectl.exe
 - Rename to `minikube.exe` for convenience
  
 ### Start the minikube VM
@@ -23,7 +23,7 @@ Assumptions:
 - `minikube ip`
 
 ### Configure the minikube VM with a static IP
-- `minikube ssh "echo 'pkill udhcpc && ifconfig eth1 192.168.99.100 netmask 255.255.255.0 broadcast 192.168.99.255 up' | sudo tee /var/lib/boot2docker/bootsync.sh > /dev/null"`
+- `minikube ssh "echo 'pkill udhcpc && ifconfig eth1 192.168.99.100 netmask 255.255.255.0 broadcast 192.168.99.255 up' | sudo tee /var/lib/boot2docker/bootlocal.sh > /dev/null"`
 - Replace `192.168.99.100` with minikube's IP address.
 - Replace the netmask and broadcast address accordingly (only needed if not using minikube's default CIDR, `192.168.99.1/24`.
 - Whenever a minikube VM restart is needed (e.g., after a Windows restart), make sure to start the VM using `minikube start`, and not via Virtualbox.
